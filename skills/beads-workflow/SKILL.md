@@ -10,9 +10,9 @@ description: Deprecated compatibility shim redirecting to clavain:aleph-beads â€
 ## Canonical Target
 
 - **Primary skill:** `clavain:aleph-beads`
-- **References:** See `clavain:aleph-beads` (`references/cli-reference.md`, `references/troubleshooting.md`, `references/holds-and-coordination.md`).
+- **References:** See `clavain:aleph-beads` (`references/cli-reference.md`, `references/troubleshooting.md`, `references/file-coordination.md`).
 
-## Minimal Inline Fallback (Only If `clavain` Is Unavailable)
+## Minimal Inline Fallback (Only If `clavain:aleph-beads` Is Unavailable)
 
 1. Run `bd` from the workspace tracker root containing the active `.beads/` directory.
 2. Always pass `--actor <role-or-agent>` and claim work atomically: `bd --actor <agent> update <id> --claim`.

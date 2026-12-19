@@ -52,3 +52,9 @@ def test_beads_workflow_shim_redirects_to_aleph_beads():
         assert "/home/" not in text
     assert not (skill_dir / "references" / "CLI_REFERENCE.md").exists()
     assert not (skill_dir / "references" / "TROUBLESHOOTING.md").exists()
+    skill_text = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
+    readme_text = (skill_dir / "references" / "README.md").read_text(encoding="utf-8")
+    for text in (skill_text, readme_text):
+        for ref in ("cli-reference.md", "troubleshooting.md", "file-coordination.md"):
+            assert ref in text, f"Missing canonical aleph-beads reference {ref}"
+        assert "holds-and-coordination.md" not in text
