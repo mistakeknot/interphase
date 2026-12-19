@@ -1,10 +1,8 @@
-# Beads Upstream Mirror
+# Beads Workflow References (Redirect)
 
-This directory is a mirror target for selected files from `steveyegge/beads`:
+`interphase:beads-workflow` has been superseded by **`clavain:aleph-beads`**.
 
-- `claude-plugin/skills/beads/resources/*`
-- `claude-plugin/skills/beads/adr/*`
-- selected skill companion docs (`README.md`, `CLAUDE.md`)
-
-Mappings are defined in `upstreams.json` and applied by `.github/workflows/sync.yml`.
-Treat mirrored files as upstream-owned; local edits should go into `skills/beads-workflow/SKILL.md`.
+Authoritative `bd` 1.1+ Dolt reference guides now live under Clavain's `skills/aleph-beads/references/`:
+- `cli-reference.md`
+- `troubleshooting.md`
+- `file-coordination.md`

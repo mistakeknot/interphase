@@ -34,3 +34,27 @@ def test_skill_has_frontmatter(skill_dir):
     fm, _ = parse_frontmatter(skill_dir / "SKILL.md")
     assert fm is not None, f"{skill_dir.name}/SKILL.md has no frontmatter"
     assert "description" in fm, f"{skill_dir.name}/SKILL.md frontmatter missing 'description'"
+
+
+def test_beads_workflow_shim_redirects_to_aleph_beads():
+    """beads-workflow is a thin redirect shim to clavain:aleph-beads without legacy paths or bd 0.x traps."""
+    skill_dir = SKILLS_DIR / "beads-workflow"
+    for fname, max_bytes in (("SKILL.md", 2048), ("SKILL-compact.md", 1024)):
+        path = skill_dir / fname
+        assert path.is_file(), f"Missing {path}"
+        text = path.read_text(encoding="utf-8")
+        assert len(text.encode("utf-8")) <= max_bytes, (
+            f"beads-workflow/{fname} exceeds shim budget ({max_bytes} B)"
+        )
+        assert "clavain:aleph-beads" in text
+        assert "deprecated" in text.lower()
+        assert "/root/projects/" not in text
+        assert "/home/" not in text
+    assert not (skill_dir / "references" / "CLI_REFERENCE.md").exists()
+    assert not (skill_dir / "references" / "TROUBLESHOOTING.md").exists()
+    skill_text = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
+    readme_text = (skill_dir / "references" / "README.md").read_text(encoding="utf-8")
+    for text in (skill_text, readme_text):
+        for ref in ("cli-reference.md", "troubleshooting.md", "file-coordination.md"):
+            assert ref in text, f"Missing canonical aleph-beads reference {ref}"
+        assert "holds-and-coordination.md" not in text
